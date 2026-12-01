@@ -249,9 +249,9 @@ floorMaterial.onBeforeCompile=shader=>{
 const floor=new THREE.Mesh(new THREE.PlaneGeometry(400,400),floorMaterial);
 floor.rotation.x=-Math.PI/2;floor.position.y=-.12;floor.receiveShadow=true;scene.add(floor);
 async function loadDesertGround(){
-  // Heights in millimetres, sampled from the nine tiles in desert-landscapes/model.fbx.
+  // Height samples from 沙地.fbx with the source mesh placement baked in.
   const resolution=289;
-  const response=await fetch('assets/models/desert-ground.u16');
+  const response=await fetch('assets/models/sand-field.u16');
   if(!response.ok)throw new Error('Terrain request failed: '+response.status);
   const heights=new Uint16Array(await response.arrayBuffer());
   if(heights.length!==resolution*resolution)throw new Error('Incomplete desert terrain');
