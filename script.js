@@ -999,6 +999,29 @@ function clearSourceConnection(){
   sourceConnection.geometry.dispose();sourceConnection.material.dispose();
   sourceConnection=null;
 }
+function routeHeight(x,z){
+  const {width,height,widthSegments:cols,heightSegments:rows}=floor.geometry.parameters;
+  const u=THREE.MathUtils.clamp((x/width+.5)*cols,0,cols);
+  const v=THREE.MathUtils.clamp((z/height+.5)*rows,0,rows);
+  const col=Math.min(Math.floor(u),cols-1),row=Math.min(Math.floor(v),rows-1);
+  const i=row*(cols+1)+col,fx=u-col,fz=v-row;
+  const p=floor.geometry.attributes.position;
+  const a=p.getZ(i),b=p.getZ(i+cols+1),c=p.getZ(i+cols+2),d=p.getZ(i+1);
+  const h=fx+fz<=1?a+(d-a)*fx+(b-a)*fz:c+(b-c)*(1-fx)+(d-c)*(1-fz);
+  return floor.position.y+h+.085;
+}
+function drapeRoute(points){
+  const result=[];
+  for(let i=0;i<points.length;i++){
+    const end=points[i],start=points[i-1]||end;
+    const steps=Math.max(1,Math.ceil(start.distanceTo(end)/.65));
+    for(let j=1;j<=steps;j++){
+      const p=start.clone().lerp(end,j/steps);
+      result.push(p.setY(routeHeight(p.x,p.z)));
+    }
+  }
+  return result;
+}
 function showSourceConnection(a,b){
   clearSourceConnection();
   const start=sceneGroundPoint(a),end=sceneGroundPoint(b);
@@ -1010,8 +1033,8 @@ function showSourceConnection(a,b){
   middle.x+=-axis.z*Math.min(.28,distance*.05);
   middle.z+=axis.x*Math.min(.28,distance*.05);
   const points=new THREE.QuadraticBezierCurve3(from,middle,to).getPoints(28);
-  points.forEach(point=>point.y=-.06);
-  sourceConnection=new THREE.Line(new THREE.BufferGeometry().setFromPoints(points),new THREE.LineDashedMaterial({color:0x736977,transparent:true,opacity:.48,dashSize:.16,gapSize:.13,depthWrite:false}));
+  
+  sourceConnection=new THREE.Line(new THREE.BufferGeometry().setFromPoints(drapeRoute(points)),new THREE.LineDashedMaterial({color:0x51334b,transparent:true,opacity:.88,dashSize:.38,gapSize:.16,depthWrite:false}));
   sourceConnection.computeLineDistances();sourceConnection.renderOrder=2;
   scene.add(sourceConnection);
   sourceConnectionStarted=performance.now();
@@ -1059,10 +1082,10 @@ function startHorseCollision(a,b,finish,origin='visitor'){
   const faceYawB=heading+Math.PI-second.userData.forwardAngle;
   clearCollisionVisuals();
   for(const points of [pathA,pathB]){
-    const path=new THREE.Line(new THREE.BufferGeometry().setFromPoints(points.map(position=>position.clone().add(new THREE.Vector3(0,.035,0)))),new THREE.LineDashedMaterial({color:0x997b86,transparent:true,opacity:.48,dashSize:.18,gapSize:.13,depthWrite:false}));
+    const path=new THREE.Line(new THREE.BufferGeometry().setFromPoints(drapeRoute(points)),new THREE.LineDashedMaterial({color:0x572942,transparent:true,opacity:.92,dashSize:.38,gapSize:.16,depthWrite:false}));
     path.computeLineDistances();collisionPaths.add(path);
   }
-  impactRing.position.copy(point).setY(-.055);
+  impactRing.position.copy(point).setY(routeHeight(point.x,point.z));
   impactRing.material.color.set(markerColor(movements[b].basePalette));
   if(origin==='visitor'&&observationIndex===null)frameCollisionPair(a,b);
   returningHorses.delete(a);returningHorses.delete(b);
@@ -2595,7 +2618,7 @@ function animate(){
   if(sourceConnection){
     const age=(performance.now()-sourceConnectionStarted)/1000;
     if(age>2.8)clearSourceConnection();
-    else sourceConnection.material.opacity=reducedMotion.matches?.42:.48*Math.min(1,(2.8-age)/.8);
+    else sourceConnection.material.opacity=reducedMotion.matches?.88:.88*Math.min(1,(2.8-age)/.8);
   }
   if(observationIndex!==null)updateObservationCamera(delta);
   else if(cameraTransition){
