@@ -122,8 +122,8 @@ const archiveFluid=createArchiveFluid(document.querySelector('#archive-fluid'));
 if(archiveFluid)ui.archive.classList.add('has-fluid');
 
 const scene=new THREE.Scene();
-scene.background=new THREE.Color(0xf5eced);
-scene.fog=new THREE.Fog(0xf5eced,80,190);
+scene.background=new THREE.Color(0xf7f2e7);
+scene.fog=new THREE.Fog(0xf7f2e7,80,190);
 const studio=new THREE.Scene();
 studio.background=new THREE.Color(0xe9e3df);
 for(const [x,y,z,w,h,color] of [
@@ -180,65 +180,31 @@ sun.shadow.camera.updateProjectionMatrix();
 scene.add(sun,sun.target);
 const fill=new THREE.DirectionalLight(0xeee5e9,.24);fill.position.set(18,12,-16);scene.add(fill);
 
-const floorMaterial=new THREE.MeshStandardMaterial({color:0xfff6e6,emissive:0xfff4df,emissiveIntensity:.18,roughness:.97,metalness:0});
+const floorMaterial=new THREE.MeshStandardMaterial({color:0xf3aca5,emissive:0xf3aca5,emissiveIntensity:.10,roughness:.97,metalness:0});
 const floorHazeOffset={value:0};
 floorMaterial.onBeforeCompile=shader=>{
   shader.uniforms.fieldHazeOffset=floorHazeOffset;
-  shader.uniforms.fieldRoseHaze={value:new THREE.Color(0xe7d9e8)};
-  shader.uniforms.fieldWarmHaze={value:new THREE.Color(0xffefdc)};
   shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vFloorPosition;').replace('#include <begin_vertex>','#include <begin_vertex>\nvFloorPosition=(modelMatrix*vec4(position,1.0)).xyz;');
   shader.fragmentShader=shader.fragmentShader
     .replace('#include <common>',`
       #include <common>
       varying vec3 vFloorPosition;
       uniform float fieldHazeOffset;
-      uniform vec3 fieldRoseHaze;
-      uniform vec3 fieldWarmHaze;
+
       vec3 pigmentSpeckle(vec2 pixel) {
         vec3 h = fract(floor(pixel).xyx * vec3(.1031,.1030,.0973));
         h += dot(h,h.yzx + 33.33);
         return fract((h.xxy + h.yzz) * h.zyx) - .5;
       }
     `)
-    .replace('#include <color_fragment>',`
-      #include <color_fragment>
-      vec2 ground = vFloorPosition.xz;
-      vec2 wash = ground / 29.;
-      float rose = 0.;
-      float accentWeight = 0.;
-      vec3 accents = vec3(0.);
-      for (int y = -1; y <= 1; y++) {
-        for (int x = -1; x <= 1; x++) {
-          vec2 cell = floor(wash) + vec2(float(x),float(y));
-          vec3 seed = pigmentSpeckle(cell) + .5;
-          vec2 center = cell + .08 + .84 * seed.xy;
-          float radius = mix(.57,.98,seed.z);
-          float dist = distance(wash,center);
-          rose += 1. - smoothstep(0.,radius,dist);
-          vec3 tint = seed.y < .36 ? vec3(1.,.94,.61)
-                    : seed.y < .66 ? vec3(.55,.91,.82) : vec3(.76,.63,.94);
-          float accent = smoothstep(.43,.76,seed.x)
-                       * (1. - smoothstep(0.,radius*.53,dist));
-          accents += tint * accent;
-          accentWeight += accent;
-        }
-      }
-      vec3 dye = mix(vec3(1.,.55,.39),vec3(.98,.19,.47),1. - exp(-1.8*rose));
-      dye = mix(dye,accents/max(.0001,accentWeight),.63*min(1.,accentWeight));
-      diffuseColor.rgb *= dye;
-    `)
     .replace('#include <fog_fragment>',`
       #include <fog_fragment>
       float viewDepth=vViewPosition.z-fieldHazeOffset;
-      float warmSide=smoothstep(-.42,.46,vViewPosition.x/max(1.0,vViewPosition.z));
-      float warmHaze=smoothstep(96.0,150.0,viewDepth);
-      vec3 haze=mix(fieldRoseHaze,fieldWarmHaze,warmHaze*mix(.54,1.0,warmSide));
-      float atmosphere=smoothstep(70.0,146.0,viewDepth)*(1.0-smoothstep(165.0,205.0,viewDepth));
-      gl_FragColor.rgb=mix(gl_FragColor.rgb,linearToOutputTexel(vec4(haze,1.0)).rgb,atmosphere*.32);
+
       // Fine print grain at display resolution, stable across frames and zoom levels.
       vec3 speckle = pigmentSpeckle(gl_FragCoord.xy);
-      float grainStrength = mix(.155,.065,smoothstep(85.,185.,viewDepth));
-      gl_FragColor.rgb += grainStrength * mix(vec3(speckle.r),speckle,.52);
+      float grainStrength = mix(.058,.018,smoothstep(85.,185.,viewDepth));
+      gl_FragColor.rgb += grainStrength * vec3(speckle.r);
       #ifdef USE_FOG
         // Fade the finite floor into the backdrop at grazing viewing angles.
         float floorEdge=max(abs(vFloorPosition.x),abs(vFloorPosition.z));
@@ -258,13 +224,13 @@ async function loadDesertGround(){
   const terrain=new THREE.PlaneGeometry(400,400,resolution-1,resolution-1);
   const positions=terrain.attributes.position;
   for(let i=0;i<positions.count;i++)positions.setZ(i,heights[i]*.00064);
-  // Retain dune-slope shading through the level riding area.
+  // Keep the source slopes as fine surface detail on the shallow riding terrain.
   terrain.computeVertexNormals();
   for(let i=0;i<positions.count;i++){
     const extent=Math.max(Math.abs(positions.getX(i)),Math.abs(positions.getY(i)));
     const away=THREE.MathUtils.smoothstep(extent,100,153);
     const relief=positions.getZ(i);
-    positions.setZ(i,THREE.MathUtils.lerp(.10*(1-Math.exp(-relief)),relief,away));
+    positions.setZ(i,THREE.MathUtils.lerp(.24*(1-Math.exp(-relief*.12)),relief*.27,away));
   }
   terrain.computeBoundingSphere();
   floor.geometry.dispose();
