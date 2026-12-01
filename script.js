@@ -248,6 +248,31 @@ floorMaterial.onBeforeCompile=shader=>{
 };
 const floor=new THREE.Mesh(new THREE.PlaneGeometry(400,400),floorMaterial);
 floor.rotation.x=-Math.PI/2;floor.position.y=-.12;floor.receiveShadow=true;scene.add(floor);
+async function loadDesertGround(){
+  // Heights in millimetres, sampled from the nine tiles in desert-landscapes/model.fbx.
+  const resolution=289;
+  const response=await fetch('assets/models/desert-ground.u16');
+  if(!response.ok)throw new Error('Terrain request failed: '+response.status);
+  const heights=new Uint16Array(await response.arrayBuffer());
+  if(heights.length!==resolution*resolution)throw new Error('Incomplete desert terrain');
+  const terrain=new THREE.PlaneGeometry(400,400,resolution-1,resolution-1);
+  const positions=terrain.attributes.position;
+  for(let i=0;i<positions.count;i++)positions.setZ(i,heights[i]*.00064);
+  // Retain dune-slope shading through the level riding area.
+  terrain.computeVertexNormals();
+  for(let i=0;i<positions.count;i++){
+    const extent=Math.max(Math.abs(positions.getX(i)),Math.abs(positions.getY(i)));
+    const away=THREE.MathUtils.smoothstep(extent,100,153);
+    const relief=positions.getZ(i);
+    positions.setZ(i,THREE.MathUtils.lerp(.10*(1-Math.exp(-relief)),relief,away));
+  }
+  terrain.computeBoundingSphere();
+  floor.geometry.dispose();
+  floor.geometry=terrain;
+  renderer.shadowMap.needsUpdate=true;
+  render();
+}
+loadDesertGround().catch(error=>console.warn('Desert terrain unavailable',error));
 enableEnvironmentDemo(scene,floorMaterial,stage);
 
 // Deliberate clusters leave breathing room between the dense center and outer scenes.
