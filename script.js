@@ -540,9 +540,15 @@ function addScene(index){
       texture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
       for(const material of materials){
         const oldMap=material.map;
-        material.map=texture;
+        // Preserve the GLB sampler and UV transform when upgrading its image.
+        if(oldMap){
+          oldMap.source=texture.source;
+          oldMap.anisotropy=texture.anisotropy;
+          oldMap.needsUpdate=true;
+        }else{
+          material.map=texture;
+        }
         material.needsUpdate=true;
-        if(oldMap)oldMap.dispose();
       }
       loadStatus.highResolution.push(index+1);
       finish();
