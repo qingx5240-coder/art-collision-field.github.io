@@ -1034,7 +1034,7 @@ function showSourceConnection(a,b){
   middle.z+=axis.x*Math.min(.28,distance*.05);
   const points=new THREE.QuadraticBezierCurve3(from,middle,to).getPoints(28);
   
-  sourceConnection=new THREE.Line(new THREE.BufferGeometry().setFromPoints(drapeRoute(points)),new THREE.LineDashedMaterial({color:0x51334b,transparent:true,opacity:.88,dashSize:.38,gapSize:.16,depthWrite:false}));
+  sourceConnection=new THREE.Line(new THREE.BufferGeometry().setFromPoints(drapeRoute(points)),new THREE.LineDashedMaterial({color:0xe92b95,toneMapped:false,fog:false,transparent:true,opacity:1,dashSize:.38,gapSize:.16,depthWrite:false}));
   sourceConnection.computeLineDistances();sourceConnection.renderOrder=2;
   scene.add(sourceConnection);
   sourceConnectionStarted=performance.now();
@@ -1082,7 +1082,7 @@ function startHorseCollision(a,b,finish,origin='visitor'){
   const faceYawB=heading+Math.PI-second.userData.forwardAngle;
   clearCollisionVisuals();
   for(const points of [pathA,pathB]){
-    const path=new THREE.Line(new THREE.BufferGeometry().setFromPoints(drapeRoute(points)),new THREE.LineDashedMaterial({color:0x572942,transparent:true,opacity:.92,dashSize:.38,gapSize:.16,depthWrite:false}));
+    const path=new THREE.Line(new THREE.BufferGeometry().setFromPoints(drapeRoute(points)),new THREE.LineDashedMaterial({color:0xe92b95,toneMapped:false,fog:false,transparent:true,opacity:1,dashSize:.38,gapSize:.16,depthWrite:false}));
     path.computeLineDistances();collisionPaths.add(path);
   }
   impactRing.position.copy(point).setY(routeHeight(point.x,point.z));
@@ -2618,7 +2618,7 @@ function animate(){
   if(sourceConnection){
     const age=(performance.now()-sourceConnectionStarted)/1000;
     if(age>2.8)clearSourceConnection();
-    else sourceConnection.material.opacity=reducedMotion.matches?.88:.88*Math.min(1,(2.8-age)/.8);
+    else sourceConnection.material.opacity=reducedMotion.matches?1:Math.min(1,(2.8-age)/.8);
   }
   if(observationIndex!==null)updateObservationCamera(delta);
   else if(cameraTransition){
