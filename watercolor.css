@@ -1,0 +1,325 @@
+/* StyleKit Watercolor Art applied only to the interface.
+   The scene, models, content and collision behaviour remain in their original files. */
+@font-face{font-family:"Cormorant Garamond";src:url("assets/fonts/CormorantGaramond-Regular.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";src:url("assets/fonts/CormorantGaramond-Italic.ttf") format("truetype");font-style:italic;font-weight:400;font-display:swap}
+@font-face{font-family:"Alegreya";src:url("assets/fonts/Alegreya-Regular.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"Alegreya";src:url("assets/fonts/Alegreya-SemiBold.ttf") format("truetype");font-style:normal;font-weight:600;font-display:swap}
+:root{
+  --wc-paper:#faf6f0;
+  --wc-paper-deep:#f3ede8;
+  --wc-rose:#d4a0a0;
+  --wc-rose-deep:#a96b79;
+  --wc-cerulean:#7bb8d4;
+  --wc-sage:#8cc5a8;
+  --wc-lavender:#c3a0d4;
+  --wc-ochre:#e8c87a;
+  --wc-ink:#4a343a;
+  --wc-text:#624e54;
+  --wc-rule:rgba(105,72,82,.23);
+  --wc-soft-shadow:0 14px 42px rgba(96,67,74,.11),0 2px 9px rgba(96,67,74,.06);
+  --wc-grain:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.48' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='.045'/%3E%3C/svg%3E");
+  --color-page:var(--wc-paper);
+  --color-paper:var(--wc-paper);
+  --color-ink:var(--wc-ink);
+  --color-text:var(--wc-text);
+  --color-accent:var(--wc-rose-deep);
+  --color-accent-soft:#f3e5e7;
+  --color-rule:var(--wc-rule);
+  color:var(--wc-ink);
+  background:var(--wc-paper);
+  font-family:"Alegreya",Georgia,serif;
+}
+body,button,select{font-family:"Alegreya",Georgia,serif}
+::selection{background:#e8c9ce;color:var(--wc-ink)}
+button:focus-visible,select:focus-visible,#scene:focus-visible,.field-window-handle:focus-visible{outline:3px solid var(--wc-rose-deep);outline-offset:3px}
+#stage{
+  --field-paper:rgba(250,246,240,.95);
+  --field-edge:rgba(165,111,127,.22);
+  --field-note-rule:var(--wc-rule);
+  --field-muted:var(--wc-text);
+  --field-ui-shadow:var(--wc-soft-shadow);
+  background:var(--wc-paper);
+}
+#stage[data-entry="closed"]{background:#e8ddda}
+#stage[data-entry="closed"] #scene{clip-path:inset(8px round 28px)}
+#stage[data-entry="closed"]::after{border-color:rgba(255,250,246,.72);border-radius:28px;box-shadow:inset 0 0 0 1px rgba(105,72,82,.1)}
+
+/* The existing floating 3D studies remain on the cover. */
+.entry-cover{
+  font-family:"Alegreya",Georgia,serif;
+  background-image:var(--wc-grain),radial-gradient(ellipse 50% 42% at 12% 15%,rgba(212,160,160,.3),transparent 85%),radial-gradient(ellipse 39% 44% at 86% 75%,rgba(123,184,212,.24),transparent 82%),radial-gradient(ellipse 52% 40% at 59% 100%,rgba(195,160,212,.18),transparent 82%);
+  background-color:var(--wc-paper);
+}
+.entry-cover::before{display:none}
+.entry-cover-title{top:42%;width:min(1050px,calc(100vw - 48px));color:var(--wc-ink);text-shadow:0 2px 20px rgba(250,246,240,.9)}
+.entry-cover-title h1{font:400 clamp(68px,6.2vw,100px)/.96 "Cormorant Garamond",Georgia,serif;letter-spacing:-.035em;text-wrap:balance}
+.entry-button--start,.entry-button--start:hover:not(:disabled){top:56%;min-width:230px;height:57px;min-height:57px;border:1px solid rgba(121,70,85,.32);border-radius:18px;background:radial-gradient(circle at 28% 20%,#efd1d0,#d4a0a0 70%,#be8590);box-shadow:0 8px 25px rgba(164,96,113,.23);color:var(--wc-ink);transition:box-shadow .4s ease,background .4s ease}
+.entry-button--start:hover:not(:disabled){background:radial-gradient(circle at 28% 20%,#f5dcda,#dbadac 70%,#c78d98);box-shadow:0 12px 38px rgba(164,96,113,.32)}
+.entry-button--start>span,.entry-button--start:hover:not(:disabled)>span,.entry-button--start:focus-visible>span{color:var(--wc-ink);font:600 17px/1.2 "Alegreya",Georgia,serif;letter-spacing:.015em;text-transform:none}
+.entry-button--start>span span{font-size:18px}
+.entry-skip{top:24px;right:28px;min-height:44px;padding:8px 15px;border:1px solid var(--wc-rule);border-radius:16px;background:rgba(250,246,240,.86);color:var(--wc-ink);font:600 14px/1.2 "Alegreya",Georgia,serif;box-shadow:0 4px 16px rgba(96,67,74,.06)}
+.entry-skip:hover:not(:disabled){background:#f5e7e6;color:var(--wc-ink)}
+
+/* Story cards read as warm paper with restrained pigment at the edges. */
+.entry-card,.entry-step--intro .entry-card,.entry-step--question .entry-card{
+  --card-ink:var(--wc-ink);--card-text:var(--wc-text);--card-accent:#925e70;--card-muted:var(--wc-text);
+  width:min(860px,100%);padding:clamp(30px,4.5vw,58px);
+  border:1px solid rgba(165,111,127,.23);border-radius:32px;
+  background:radial-gradient(ellipse 55% 55% at 92% 13%,rgba(212,160,160,.2),transparent 85%),radial-gradient(ellipse 52% 45% at 6% 96%,rgba(123,184,212,.12),transparent 88%),rgba(250,246,240,.97);
+  box-shadow:var(--wc-soft-shadow);backdrop-filter:none;-webkit-backdrop-filter:none;
+}
+.entry-card::before{display:none}
+.entry-kicker{color:var(--wc-text);font:600 13px/1.45 "Alegreya",Georgia,serif;letter-spacing:.08em}
+.entry-card h1,.entry-card h2,.entry-step--question .entry-card h1{margin:24px 0 10px;color:var(--wc-ink);font:400 clamp(54px,5.2vw,76px)/1.02 "Cormorant Garamond",Georgia,serif;letter-spacing:-.02em}
+.entry-card h1 em,.entry-card h2 em{font-style:italic;color:#975e75}
+.entry-question-detail,.entry-step--intro .entry-card>p,.entry-intro-copy p{color:var(--wc-text);font:400 19px/1.56 "Alegreya",Georgia,serif}
+.entry-load-note{color:var(--wc-text);font:400 14px/1.45 "Alegreya",Georgia,serif}
+.entry-question-detail{max-width:32em}
+.entry-intro-content{gap:28px;margin-top:22px}
+.entry-encounter-diagram{border:1px solid rgba(165,111,127,.24);border-radius:22px;background:rgba(250,246,240,.65)}
+.entry-encounter-diagram figcaption{color:var(--wc-text);font:600 11px/1.35 "Alegreya",Georgia,serif;letter-spacing:.02em}
+.entry-encounter-diagram figcaption span:nth-child(even){color:#975e75}
+.entry-card .entry-button{min-height:52px;padding:0 27px;border:1px solid rgba(121,70,85,.28);border-radius:17px;background:radial-gradient(circle at 25% 15%,#efd1d0,#d4a0a0 75%,#bc8490);box-shadow:0 7px 22px rgba(164,96,113,.18);color:var(--wc-ink);font:600 17px/1.2 "Alegreya",Georgia,serif;letter-spacing:0;text-transform:none;transition:box-shadow .4s ease,background .4s ease}
+.entry-card .entry-button:hover:not(:disabled){background:radial-gradient(circle at 25% 15%,#f6dddd,#dfb2b2 75%,#c68e9a);box-shadow:0 11px 32px rgba(164,96,113,.25)}
+.entry-card .entry-button:active{box-shadow:0 4px 15px rgba(164,96,113,.18)}
+.entry-back{color:var(--wc-text);font:600 16px/1.3 "Alegreya",Georgia,serif}
+.entry-back:hover{color:var(--wc-ink)}
+
+/* Field interface retains its current positions and actions. */
+#stage .site-header{width:min(310px,calc(100% - 2 * var(--field-gutter)));gap:11px;padding:18px 19px;border:1px solid var(--field-edge);border-radius:24px;background:radial-gradient(circle at 7% 1%,rgba(212,160,160,.16),transparent 48%),var(--field-paper);box-shadow:var(--wc-soft-shadow);backdrop-filter:none}
+.site-header .identity-mark{border-color:rgba(121,70,85,.43);border-radius:50%;color:var(--wc-ink);font:400 22px/1 "Cormorant Garamond",Georgia,serif}
+.site-header .identity{min-height:27px}
+.site-header .identity>strong{color:var(--wc-ink);font:600 17px/1.2 "Alegreya",Georgia,serif;letter-spacing:.08em}
+.site-header .identity strong{color:var(--wc-ink);font:600 13px/1.2 "Alegreya",Georgia,serif;letter-spacing:.08em}
+.site-header .identity div>span{color:var(--wc-text);font-size:12px;line-height:1.35}
+.field-status-card{border-color:var(--wc-rule)}
+#global-count{color:#865b68;font:600 12px/1.3 "Alegreya",Georgia,serif;letter-spacing:.04em}
+.site-header .overview-caption .eyebrow{border-color:var(--wc-rule);color:var(--wc-text);font:600 11px/1.25 "Alegreya",Georgia,serif}
+.site-header .overview-caption{margin-top:9px}
+.site-header .overview-caption h1{color:var(--wc-ink);font:400 15px/1.2 "Alegreya",Georgia,serif}
+.site-header #back{border:1px solid var(--wc-rule);border-radius:12px;background:#faf6f0;color:var(--wc-ink);font-size:13px}
+
+.field-tools{gap:9px}
+.field-tools button,.field-tools #observer-toggle{width:clamp(112px,11vw,143px);min-height:70px;gap:7px;border:1px solid var(--field-edge);border-radius:19px;background:radial-gradient(circle at 10% 10%,rgba(212,160,160,.13),transparent 58%),var(--field-paper);box-shadow:var(--wc-soft-shadow);color:var(--wc-ink);font:600 14px/1.2 "Alegreya",Georgia,serif;transition:background .4s ease,box-shadow .4s ease}
+.field-tools button:hover{background:radial-gradient(circle at 18% 12%,rgba(212,160,160,.3),transparent 65%),var(--wc-paper);box-shadow:0 14px 35px rgba(164,96,113,.17)}
+.field-tools button[aria-expanded="true"]{border-color:rgba(151,94,117,.5);background:#f0dbdf;color:var(--wc-ink)}
+.field-tool-icon{color:#865b68}
+
+#stage .field-notes,#stage[data-notes-open="true"] .field-notes,#stage[data-view="detail"][data-notes-open="true"] .field-notes{padding:22px 22px 18px;border:1px solid var(--field-edge);border-radius:28px;background:radial-gradient(ellipse 70% 28% at 88% 4%,rgba(212,160,160,.15),transparent 92%),radial-gradient(ellipse 68% 27% at 0% 95%,rgba(123,184,212,.12),transparent 90%),rgba(250,246,240,.97);box-shadow:var(--wc-soft-shadow);backdrop-filter:none;-webkit-backdrop-filter:none}
+.field-notes::before,.field-notes::after{display:none}
+.field-notes-kicker,.field-status-label,.observer-heading small,.observer-select-label,.observer-label{color:#865b68;font:600 12px/1.35 "Alegreya",Georgia,serif;letter-spacing:.07em}
+.field-notes-heading h2{color:var(--wc-ink);font:400 36px/1.05 "Cormorant Garamond",Georgia,serif;letter-spacing:-.015em}
+.field-notes-heading p{color:var(--wc-text);font:400 15px/1.45 "Alegreya",Georgia,serif}
+.field-notes-heading button{color:var(--wc-ink)}
+.field-status-label{margin-top:17px}
+.field-notes-status{border-color:var(--wc-rule);color:var(--wc-ink);font-size:15px;font-weight:400}
+.field-notes-status button{color:#865b68;font-size:15px;font-weight:600}
+.field-notes-signal,.field-notes[data-running="true"] .field-notes-signal{background:var(--wc-rose-deep)}
+.field-notes[data-paused="true"] .field-notes-signal{background:#a99c9a}
+.field-progress{background:#eadbd9}.field-progress span{background:#ab7181}
+.field-tone{border-color:var(--wc-rule)}
+.field-tone legend{color:var(--wc-ink);font:600 16px/1.3 "Alegreya",Georgia,serif;letter-spacing:0;text-transform:none}
+.field-tone legend span{color:var(--wc-text);font:400 12px/1.4 "Alegreya",Georgia,serif;letter-spacing:.04em}
+.field-tone button,.field-log-filters button{border:1px solid var(--wc-rule)!important;border-radius:13px;background:rgba(250,246,240,.8);color:var(--wc-text);font:600 14px/1.2 "Alegreya",Georgia,serif}
+.field-tone button[aria-pressed="true"],.field-log-filters button[aria-pressed="true"]{border-color:rgba(121,70,85,.35)!important;background:#d9a9af;color:var(--wc-ink)}
+.field-tone button:hover:not([aria-pressed="true"]),.field-log-filters button:hover:not([aria-pressed="true"]){background:#f3e4e4}
+.field-tone p,.field-notes-foot{color:var(--wc-text);font:400 14px/1.45 "Alegreya",Georgia,serif}
+.field-log-heading{color:var(--wc-ink);font:600 15px/1.3 "Alegreya",Georgia,serif}
+.field-log-heading small,.field-log-heading #field-log-count{color:var(--wc-text);font:600 12px/1.3 "Alegreya",Georgia,serif;letter-spacing:.03em}
+.field-log-table tr{border-top-color:var(--wc-rule)}
+.field-log-table .field-log-card td{background:transparent}
+.field-log-table .field-log-card .field-log-origin{color:var(--wc-text);font:400 12px/1.35 "Alegreya",Georgia,serif}
+.field-log-table .field-log-card button,.field-log-table .field-log-card strong{color:var(--wc-ink);font:600 17px/1.25 "Alegreya",Georgia,serif}
+.field-log-table .field-log-card .field-log-pair,.field-log-table .field-log-card .field-log-offspring-parents,.field-log-table .field-log-card .field-log-effect{color:var(--wc-text);font-size:14px;line-height:1.45}
+.field-log-table .field-log-card .field-log-view{min-height:34px;border:1px solid var(--wc-rule);border-radius:12px;background:#f7eeeb;color:#865b68;font:600 13px/1.2 "Alegreya",Georgia,serif}
+.field-log-table .field-log-card .field-log-view:hover{background:#efdee0;color:var(--wc-ink)}
+.field-log-expand{color:#865b68;font:600 14px/1.3 "Alegreya",Georgia,serif;letter-spacing:0;text-transform:none}
+.field-reset button,.observation-return,.field-encounter-guide button{border:1px solid var(--wc-rule);border-radius:13px;background:#faf6f0;color:#865b68;font:600 13px/1.2 "Alegreya",Georgia,serif;box-shadow:none}
+.field-reset button:hover,.observation-return:hover,.field-encounter-guide button:hover{background:#f0dbdf;color:var(--wc-ink)}
+.field-reset button[data-armed="true"]{background:#b77d89;color:#fffaf8}
+.field-encounter-guide{border:1px solid var(--wc-rule);border-radius:18px;background:#faf6f0;box-shadow:var(--wc-soft-shadow);color:var(--wc-ink)}
+
+/* Specimen windows, tooltips and collision controls share the same paper surface. */
+#stage .observer-panel,#stage[data-observing="true"] .observer-panel,#stage .index-panel,#stage .archive,#stage .archive-popover{border:1px solid var(--field-edge);border-radius:25px;background:radial-gradient(ellipse 68% 35% at 100% 0%,rgba(195,160,212,.12),transparent 85%),rgba(250,246,240,.96);box-shadow:var(--wc-soft-shadow);backdrop-filter:none;-webkit-backdrop-filter:none;clip-path:none}
+.archive-popover::before{opacity:.13}.archive-popover::after{display:none}
+.archive-popover .archive-fluid{opacity:.26}
+.observer-heading h2,.archive-content h2{color:var(--wc-ink);font:400 33px/1.05 "Cormorant Garamond",Georgia,serif}
+.observer-panel select,.dock-source select,.dock-source #source-pick{min-height:44px;border:1px solid var(--wc-rule);border-radius:13px;background:#faf6f0;color:var(--wc-ink);font:400 15px/1.2 "Alegreya",Georgia,serif}
+.observer-exit{min-height:44px;border:1px solid var(--wc-rule);border-radius:13px;background:#d9a9af;color:var(--wc-ink);font:600 15px/1.2 "Alegreya",Georgia,serif}
+.observer-exit:hover{background:#e7bfc2;color:var(--wc-ink)}
+.index-grid button{min-height:65px;border:1px solid var(--wc-rule);border-radius:14px;background:#faf6f0}
+.index-grid button:hover{border-color:#b77d89;background:#f4e8e6}
+.index-grid button small{color:var(--wc-text);font:400 12px/1.2 "Alegreya",Georgia,serif}
+.index-grid button span{color:var(--wc-ink);font:600 13px/1.25 "Alegreya",Georgia,serif}
+#stage .collision-dock{border:1px solid var(--field-edge);border-radius:23px;background:rgba(250,246,240,.96);box-shadow:var(--wc-soft-shadow)}
+.collision-dock>div{border:1px solid rgba(165,111,127,.15);border-radius:15px;background:radial-gradient(circle at 7% 7%,rgba(212,160,160,.13),transparent 63%),#fbf8f4}
+.collision-dock small,.collision-dock label{color:var(--wc-text);font:600 12px/1.2 "Alegreya",Georgia,serif;letter-spacing:.04em}
+.collision-dock strong{color:var(--wc-ink);font:600 18px/1.2 "Alegreya",Georgia,serif}
+.collision-dock #collide{min-height:46px;border:1px solid rgba(121,70,85,.28);border-radius:14px;background:#d4a0a0;color:var(--wc-ink);font:600 15px/1.2 "Alegreya",Georgia,serif}
+.collision-dock #collide:hover:not(:disabled){background:#e5b9bc;color:var(--wc-ink)}
+#detail-status,.scene-tooltip,.observer-marker{border:1px solid var(--wc-rule);border-radius:17px;background:#faf6f0;box-shadow:var(--wc-soft-shadow);backdrop-filter:none}
+
+@media(max-width:767px){
+  .entry-cover-title{top:40%;width:calc(100vw - 36px)}
+  .entry-cover-title h1{font-size:clamp(48px,11vw,66px);line-height:1}
+  .entry-button--start,.entry-button--start:hover:not(:disabled){top:58%;min-width:210px;height:52px;min-height:52px}
+  .entry-card,.entry-step--intro .entry-card,.entry-step--question .entry-card{width:calc(100vw - 40px);padding:26px 22px;border-radius:26px}
+  .entry-card h1,.entry-card h2,.entry-step--question .entry-card h1{font-size:clamp(43px,9vw,57px)}
+  .entry-question-detail,.entry-step--intro .entry-card>p,.entry-intro-copy p{font-size:17px;line-height:1.5}
+  #stage .site-header{width:min(266px,calc(100% - 2 * var(--field-gutter)));padding:12px 14px;gap:8px}
+  .site-header .identity div>span{font-size:11px}
+  .field-tools button,.field-tools #observer-toggle{width:min(112px,calc((100% - 14px) / 3));min-height:64px;font-size:12px}
+  #stage .field-notes,#stage[data-notes-open="true"] .field-notes,#stage[data-view="detail"][data-notes-open="true"] .field-notes{padding:11px 18px 17px;border-radius:26px}
+  #stage .field-notes.is-expanded,#stage[data-notes-open="true"] .field-notes.is-expanded{height:min(84dvh,760px)}
+  .field-notes-heading h2{font-size:31px}
+  .field-sheet-handle span{background:#b88794}
+}
+@media(max-width:440px){
+  .entry-cover-title h1{font-size:clamp(43px,11vw,52px)}
+  .entry-card h1,.entry-card h2,.entry-step--question .entry-card h1{font-size:clamp(39px,9vw,47px)}
+  .entry-encounter-diagram figcaption{font-size:9px}
+  .field-tools button,.field-tools #observer-toggle{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){
+  .entry-button,.field-tools button,.field-tone button,.field-log-filters button{transition:none}
+  .archive-popover::before{animation:none}
+}
+
+/* A quieter exhibition frame: painted paper carries the interface, while the
+   original 3D field and all copy remain untouched. */
+#stage .site-header{
+  padding:21px 23px 20px;
+  border-color:rgba(144,99,113,.17);
+  background-image:var(--wc-grain),radial-gradient(ellipse 90% 90% at -10% -25%,rgba(212,160,160,.19),transparent 75%),linear-gradient(145deg,#fdfaf6,#f8f1ee);
+  box-shadow:0 20px 54px rgba(101,67,77,.10),0 3px 12px rgba(101,67,77,.05);
+}
+.site-header .identity>strong{font-size:18px;letter-spacing:.055em}
+.field-status-card{padding-top:14px}
+#global-count{font-size:13px;letter-spacing:.035em}
+.site-header .overview-caption h1{font:400 18px/1.25 "Cormorant Garamond",Georgia,serif;letter-spacing:0}
+
+.field-tools button,.field-tools #observer-toggle{
+  min-height:76px;
+  border-color:rgba(144,99,113,.17);
+  border-radius:23px;
+  background-image:var(--wc-grain),radial-gradient(circle at 15% 0%,rgba(195,160,212,.16),transparent 70%),linear-gradient(150deg,#fdfaf6,#f8f0ed);
+  box-shadow:0 12px 34px rgba(101,67,77,.11),0 2px 8px rgba(101,67,77,.04);
+}
+.field-tools button:hover{transform:translateY(-3px);box-shadow:0 17px 39px rgba(101,67,77,.16)}
+.field-tools button[aria-expanded="true"]{background-image:var(--wc-grain),radial-gradient(circle at 40% 10%,rgba(255,255,255,.35),transparent 70%),linear-gradient(145deg,#e7c0c4,#f0dcda)}
+.field-tool-icon{transform:scale(1.06)}
+
+/* Unified floating windows, with a pale pigment wash inside the paper. */
+#stage .field-notes,#stage[data-notes-open="true"] .field-notes,#stage[data-view="detail"][data-notes-open="true"] .field-notes,
+#stage .observer-panel,#stage[data-observing="true"] .observer-panel,#stage .index-panel,#stage .archive,#stage .archive-popover{
+  border:1px solid rgba(144,99,113,.18);
+  border-radius:30px;
+  background-image:var(--wc-grain),radial-gradient(ellipse 94% 42% at 98% 0%,rgba(212,160,160,.20),transparent 76%),radial-gradient(ellipse 86% 33% at 0% 100%,rgba(123,184,212,.13),transparent 76%),linear-gradient(160deg,#fdfaf6,#f9f2ee 76%,#f8f1ef);
+  box-shadow:0 25px 70px rgba(83,54,63,.15),0 5px 18px rgba(83,54,63,.06);
+  color:var(--wc-ink);
+}
+#stage .field-notes,#stage[data-notes-open="true"] .field-notes,#stage[data-view="detail"][data-notes-open="true"] .field-notes{padding:25px 25px 21px}
+.field-notes-heading{padding-bottom:13px;border-bottom:1px solid var(--wc-rule)}
+.field-notes-heading h2{margin:6px 0 0;font-size:39px;line-height:1}
+.field-notes-heading p{margin:10px 0 0;font-size:15px;line-height:1.45}
+.field-notes-kicker,.field-status-label,.observer-heading small,.observer-select-label,.observer-label{letter-spacing:.08em}
+.field-notes-heading button,.observer-heading button,.panel-heading button,.archive-top button{
+  flex:none;display:grid;place-items:center;min-width:44px;min-height:44px;padding:0;
+  border:1px solid rgba(144,99,113,.17);border-radius:50%;
+  background:rgba(255,250,246,.72);color:var(--wc-ink);
+  font:400 25px/1 "Cormorant Garamond",Georgia,serif;
+  transition:background .25s ease,transform .25s ease;
+}
+.field-notes-heading button{margin:-5px -5px 0 0}
+.field-notes-heading button:hover,.observer-heading button:hover,.panel-heading button:hover,.archive-top button:hover{background:#efdce0;transform:rotate(7deg)}
+.field-status-label{margin-top:18px}
+.field-notes-status{gap:11px;margin-top:6px;padding:4px 0 12px;border-bottom:1px solid var(--wc-rule)}
+.field-notes-status button{min-height:40px;padding:0 10px;border-radius:12px;background:rgba(233,221,230,.55)}
+.field-notes-status button:hover{background:#ead2d8;text-decoration:none}
+.field-tone{padding:20px 0}
+.field-tone legend{margin-bottom:12px}
+.field-tone [role="group"]{gap:7px}
+.field-tone button,.field-log-filters button{min-height:43px;border-radius:15px!important;transition:background .25s ease,transform .25s ease}
+.field-tone button:hover,.field-log-filters button:hover{transform:translateY(-1px)}
+.field-tone p{margin-top:12px;font-size:14px}
+.field-log-heading{padding:19px 0 12px}
+.field-log-heading>span:first-child{font-size:17px}
+.field-log-heading small{margin-top:4px}
+.field-log-table{border-collapse:separate;border-spacing:0 8px}
+.field-log-table tr{border:0}
+.field-log-table .field-log-card td{padding:13px 14px 14px;border:1px solid rgba(144,99,113,.13);border-radius:17px;background:rgba(255,250,247,.75)}
+.field-log-table .field-log-card strong{font-size:18px;line-height:1.2}
+.field-log-table .field-log-card .field-log-origin{font-size:12px}
+.field-log-table .field-log-card .field-log-view{min-height:36px;padding:6px 12px;border-radius:11px}
+.field-log-expand{margin-top:4px}
+.field-notes-foot{margin-top:13px;padding-top:12px;border-top:1px solid var(--wc-rule)}
+.field-reset button{min-height:40px}
+
+/* The specimen index reads as a collection of small paper swatches. */
+#stage .index-panel{padding:21px}
+.panel-heading,.archive-top{min-height:46px;color:var(--wc-ink);font:600 13px/1.3 "Alegreya",Georgia,serif;letter-spacing:.07em}
+.index-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:18px}
+.index-grid button{min-height:78px;padding:10px;border-color:rgba(144,99,113,.15);border-radius:16px;background:radial-gradient(circle at 90% 0%,rgba(195,160,212,.14),transparent 72%),#fdf9f5;box-shadow:0 3px 10px rgba(101,67,77,.035);transition:transform .25s ease,background .25s ease,box-shadow .25s ease}
+.index-grid button:hover{transform:translateY(-2px);background:#f5e9e7;box-shadow:0 8px 20px rgba(101,67,77,.09)}
+.index-grid button small{font-size:12px}
+.index-grid button span{font-size:14px;line-height:1.22}
+
+/* The archive is a readable exhibition label, including its tabs and artwork. */
+#stage .archive-popover{width:min(388px,calc(100vw - 32px));padding:20px 22px 18px}
+.archive-popover .archive-fluid{opacity:.15;filter:blur(24px) saturate(.55)}
+.archive-popover .archive-top{padding-bottom:10px;border-bottom:1px solid var(--wc-rule)}
+.archive-popover .archive-tabs{gap:7px;margin-top:14px;padding:4px;border:1px solid rgba(144,99,113,.12);border-radius:15px;background:rgba(240,225,226,.55)}
+.archive-popover .archive-tabs button{flex:1;min-height:39px;padding:6px 10px;border:0;border-radius:11px;color:var(--wc-text);font:600 14px/1.2 "Alegreya",Georgia,serif}
+.archive-popover .archive-tabs button[aria-selected="true"]{border:0;background:#fdf9f5;box-shadow:0 3px 12px rgba(101,67,77,.10);color:var(--wc-ink)}
+.archive-popover .archive-content{padding-top:19px}
+.archive-popover .archive-content h2{font:400 38px/1.03 "Cormorant Garamond",Georgia,serif;letter-spacing:-.015em;color:var(--wc-ink)}
+.archive-popover .archive-content .meta,.archive-popover .archive-content section h4{color:#865b68;font:600 12px/1.4 "Alegreya",Georgia,serif;letter-spacing:.055em}
+.archive-popover .archive-content p{color:var(--wc-text);font:400 16px/1.58 "Alegreya",Georgia,serif}
+.archive-popover .archive-content section{margin-top:20px;padding-top:17px;border-color:var(--wc-rule)}
+.archive-popover .tags span{padding:5px 9px;border-color:rgba(144,99,113,.16);background:#fbf4f1;color:var(--wc-text);font:600 13px/1.3 "Alegreya",Georgia,serif}
+.archive-work-link{border-color:rgba(144,99,113,.15);border-radius:20px;background:#fdf9f5;box-shadow:0 7px 20px rgba(101,67,77,.07)}
+.archive-work-picture{background:radial-gradient(circle at 20% 20%,rgba(123,184,212,.17),transparent 65%),#f6eee9}
+.archive-work-caption{gap:6px;padding:14px 16px 17px}
+.archive-work-caption strong{color:var(--wc-ink);font:600 18px/1.25 "Alegreya",Georgia,serif}
+.archive-work-caption span,.archive-work-caption em{color:var(--wc-text);font-size:13px}
+
+/* Observation controls and the collision dock use the same materials. */
+#stage .observer-panel,#stage[data-observing="true"] .observer-panel{width:min(336px,calc(100% - 2 * var(--field-gutter)));padding:23px;clip-path:none}
+.observer-heading{padding-bottom:14px;border-bottom:1px solid var(--wc-rule)}
+.observer-heading h2{font-size:36px}
+.observer-intro,.observer-meta,.observer-description{color:var(--wc-text);font:400 15px/1.5 "Alegreya",Georgia,serif}
+.observer-select-label{display:block;margin:17px 0 8px}
+.observer-panel #observer-horse{min-height:47px;padding:10px 13px}
+.observer-profile,.observer-history{border-color:var(--wc-rule)}
+.observer-profile h3{color:var(--wc-ink);font:400 28px/1.12 "Cormorant Garamond",Georgia,serif}
+.observer-history-heading h3{color:var(--wc-ink);font:600 17px/1.3 "Alegreya",Georgia,serif}
+.observer-history-list li{padding:12px 5px;border-color:var(--wc-rule)}
+.observer-history-list li strong{color:var(--wc-ink);font-size:14px}
+.observer-history-list li span{color:var(--wc-text);font-size:13px}
+.observer-exit{width:100%;margin-top:14px}
+#stage .collision-dock{padding:13px 15px;border-radius:25px;background-image:var(--wc-grain),linear-gradient(150deg,#fdfaf6,#f8f0ed)}
+.collision-dock>div{border-color:rgba(144,99,113,.14);border-radius:18px;background:rgba(255,250,246,.72)}
+.collision-dock strong{font-size:18px}
+.collision-dock #collide{min-height:48px;border-radius:15px}
+.scene-tooltip,.observer-marker,#detail-status{border-color:rgba(144,99,113,.17);border-radius:20px;background-image:var(--wc-grain),linear-gradient(150deg,#fdfaf6,#f8f0ed)}
+
+@media(max-width:767px){
+  #stage .site-header{padding:14px 16px}
+  .site-header .identity>strong{font-size:15px}
+  .site-header .overview-caption h1{font-size:16px}
+  .field-tools button,.field-tools #observer-toggle{min-height:66px}
+  #stage .field-notes,#stage[data-notes-open="true"] .field-notes,#stage[data-view="detail"][data-notes-open="true"] .field-notes{padding:13px 18px 19px;border-radius:27px}
+  .field-notes-heading h2{font-size:34px}
+  #stage .index-panel{padding:17px}
+  .index-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .index-grid button{min-height:71px;padding:8px}
+  .index-grid button span{font-size:12px}
+  #stage .archive-popover{width:auto;padding:16px 18px;border-radius:26px}
+  .archive-popover .archive-content h2{font-size:32px}
+  #stage .archive-popover.is-expanded{max-height:58dvh}
+  #stage .observer-panel,#stage[data-observing="true"] .observer-panel{padding:18px}
+  #stage .collision-dock{padding:9px;border-radius:20px}
+  .collision-dock strong{font-size:14px}
+}
+@media(max-width:390px){.index-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.field-tools button,.index-grid button,.field-tone button,.field-log-filters button,.field-notes-heading button,.observer-heading button,.panel-heading button,.archive-top button{transition:none}}

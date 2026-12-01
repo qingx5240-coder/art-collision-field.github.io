@@ -1,0 +1,13 @@
+.horse-marble-lines {
+  fill: none;
+  opacity: .78;
+  stroke: #fff0e4;
+  stroke-linecap: round;
+  stroke-width: 3;
+}
+
+.horse-marble-lines.secondary {
+  opacity: .52;
+  stroke: #b9504e;
+  stroke-width: 1.35;
+}

@@ -1,0 +1,15 @@
+// Small editorial previews of the linked work or design archive. The card links to its source.
+export const artworkPreviews = {
+  7:{file:'07.jpg',url:'https://www.moma.org/d/c/installation_images/W1siZiIsIjUzNjQ3OSJdLFsicCIsImNvbnZlcnQiLCItcXVhbGl0eSA3MCAtcmVzaXplIDU5NHgzOTleIC1ncmF2aXR5IENlbnRlciAtY3JvcCA1OTR4Mzk5KzArMCJdXQ.jpg?sha=2496ad706e5805a5',credit:'MoMA installation view'},
+  20:{file:'20.jpg',url:'https://live.staticflickr.com/1128/562288842_4317a25b67_b.jpg',credit:'Installation photograph · Flickr / Wally Gobetz',creditUrl:'https://www.flickr.com/photos/wallyg/562288842'},
+  21:{file:'21.jpg',url:'https://www.pictureserver1.auctionninja.com/pictureserver/clearinghouseestatesales/Pictures/IMG_2808_1741210022935.jpg',credit:'Photograph of a print · AuctionNinja',creditUrl:'https://www.auctionninja.com/clearinghouseestatesales/product/large-vintage-bridget-riley-movement-in-squares-framed-print-2106346.html'},
+  22:{file:'22.jpg',url:'https://www.moma.org/media/W1siZiIsIjMxMTkwNyJdLFsicCIsImNvbnZlcnQiLCItcXVhbGl0eSA5MCAtcmVzaXplIDIwMDB4MjAwMFx1MDAzZSJdXQ.jpg?sha=e107ee064af43450',credit:'MoMA artwork preview'},
+  23:{file:'23.jpg',url:'https://www.sbc.edu/live/image/gid/71/height/800/2968_SBCArt-SchapiroMiriam-ACG.1996.008.rev.1723661258.jpg',credit:'Sweet Briar College collection'},
+  24:{file:'24.jpg',url:'https://hyperallergic.com/content/images/hyperallergic-newspack-s3-amazonaws-com/uploads/2018/04/barbara-kruger_untitled-i-shope-therefore-i-am_1987.jpg',credit:'Exhibition photograph · Hyperallergic',creditUrl:'https://hyperallergic.com/the-decade-that-changed-the-art-world-money-media-and-brands-in-the-1980s/'},
+  27:{file:'27.jpg',url:'https://www.moma.org/d/c/installation_images/W1siZiIsIjk4NDc1Il0sWyJwIiwiY29udmVydCIsIi1xdWFsaXR5IDcwIC1yZXNpemUgNTk0eDM5OV4gLWdyYXZpdHkgQ2VudGVyIC1jcm9wIDU5NHgzOTkrMCswIl1d.jpg?sha=a967c34859091fce',credit:'MoMA installation view'},
+  28:{file:'28.jpg',url:'https://commons.wikimedia.org/wiki/Special:FilePath/Ettore_sottsass_per_memphis_srl.,_libreria_carlton,_milano_1981.jpg?width=640',credit:'Photograph by Sailko · CC BY 3.0',creditUrl:'https://commons.wikimedia.org/wiki/File:Ettore_sottsass_per_memphis_srl.,_libreria_carlton,_milano_1981.jpg'},
+  29:{file:'29.png',credit:'Screenshot of the original Brutalist Websites archive',creditUrl:'https://brutalistwebsites.com/'},
+  30:{file:'30.jpg',url:'https://bookstore.thisisdisplay.org/cdn/shop/files/raygun-nov92-1.jpg?v=1744835016&width=1646',credit:'Display Graphic Design Collection',creditUrl:'https://bookstore.thisisdisplay.org/products/ray-gun-premiere-issue-november-1992-david-carson'},
+  31:{file:'31.jpg',url:'https://www.juliecurtiss.com/uploads/7/4/7/3/7473021/julie-curtiss-la-source-2025web_orig.jpg',credit:'Julie Curtiss · artist website',creditUrl:'https://www.juliecurtiss.com/paintings.html'},
+  32:{file:'32-imac-bondi-blue.jpg',credit:'Photograph by Masashige MOTOE · CC BY-SA 2.0',creditUrl:'https://commons.wikimedia.org/wiki/File:IMac_Bondi_Blue.jpg'}
+};

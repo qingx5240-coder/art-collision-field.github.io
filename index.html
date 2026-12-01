@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#FAF6F0" />
+    <link rel="icon" href="data:," />
+    <title>Art Collision Field | 32 Horses</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preload" href="assets/fonts/InstrumentSerif-Regular.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="assets/fonts/DMSans-Variable.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="stylesheet" href="editorial.css" />
+    <link rel="stylesheet" href="monitor-glass.css" />
+    <script type="importmap">
+      {"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}
+    </script>
+  </head>
+  <body>
+    <main id="stage" data-entry="open" aria-label="Art Collision Field with 32 horse specimens">
+      <canvas id="scene" tabindex="0" aria-label="Specimen field. Use arrow keys to preview a movement and Enter to select it."></canvas>
+      <section id="entry-cover" class="entry-cover" data-step="start" aria-label="Exhibition introduction">
+        <canvas id="entry-visual" class="entry-visual" aria-hidden="true"></canvas>
+        <button id="entry-skip" class="entry-skip" type="button" hidden disabled>Skip introduction</button>
+        <div class="entry-step entry-step--start" data-entry-step="start">
+          <div class="entry-cover-title"><h1>Art <em>Collision</em> Field</h1></div>
+          <button id="entry-start" class="entry-button entry-button--start" type="button" aria-label="Enter the Field" disabled><span>Enter the Field <span aria-hidden="true">↗</span></span></button>
+          <span id="entry-ready" class="visually-hidden" role="status">Preparing the field…</span>
+        </div>
+        <div class="entry-step entry-step--intro" data-entry-step="intro" aria-hidden="true" inert>
+          <div class="intro-sheet">
+          <div class="entry-card">
+            <span class="entry-kicker">INTRODUCTION</span>
+            <div class="intro-lead"><h1 id="entry-title">When AI makes art, <em>who names</em> the movement?</h1>
+            <p class="entry-question-detail">Is it defined by a shared visual language, by its history, or by what happens when different languages meet?</p></div>
+            <div class="entry-intro-content">
+              <figure class="entry-encounter-diagram" aria-label="Two original horses meet and create a new horse that continues to evolve">
+                <canvas id="entry-diagram-canvas" aria-hidden="true"></canvas>
+                <figcaption>
+                  <span>HORSE A<small>Subject</small></span><span>+</span>
+                  <span>HORSE B<small>Style source</small></span><span>→</span>
+                  <span>NEW HORSE C<small>Visual offspring</small></span>
+                  <em>A × B and B × A yield different outcomes.</em>
+                </figcaption>
+              </figure>
+              <div class="entry-intro-copy">
+                <h2>A field of <em>encounters.</em></h2>
+              </div>
+            </div>
+            <p id="entry-load-note" class="entry-load-note" role="status">Preparing the field so you can enter it…</p>
+            </div>
+          <div class="entry-actions"><button id="entry-enter" class="entry-button" type="button" disabled>Enter the Field <span aria-hidden="true">↗</span></button><button id="entry-back-start" class="entry-back" type="button">← Back</button></div>
+          </div>
+        </div>
+      </section>
+      <canvas id="entry-transition" class="entry-transition" aria-hidden="true" hidden></canvas>
+      <header class="site-header">
+        <div class="identity"><strong>Art <em>Collision</em> Field</strong></div>
+        <div class="field-status-card"><span id="global-count">00 ENCOUNTERS IN THIS FIELD</span></div>
+        <button id="back" hidden aria-label="Return to overview">&#8592; Overview</button>
+      <nav class="field-tools" aria-label="Field tools">
+        <button id="field-notes-toggle" type="button" aria-expanded="false" aria-controls="field-notes" title="Adjust encounters and read recent events"><span class="field-tool-icon field-tool-icon--journal" aria-hidden="true"></span><span>Collision Monitor</span><span id="field-notes-badge" aria-hidden="true"></span></button>
+        <button id="index-toggle" type="button" aria-expanded="false" aria-controls="index-panel" title="Choose an original horse to observe"><span class="field-tool-icon field-tool-icon--index" aria-hidden="true"></span><span>Specimen Index</span></button>
+      </nav>
+      </header>
+      <button id="observation-return" class="observation-return" type="button" hidden>Show controls</button>
+      <aside id="field-notes" class="field-notes" hidden aria-label="Live collision field notes">
+        <button id="field-sheet-handle" class="field-sheet-handle" type="button" aria-label="Expand collision monitor" aria-expanded="false"><span></span></button>
+        <div class="field-notes-heading"><div><span class="field-notes-kicker">FIELD JOURNAL</span><h2>Collision Monitor</h2></div><button id="field-notes-close" type="button" aria-label="Close collision monitor">×</button></div>
+
+        <div class="field-notes-status"><span class="field-notes-signal" aria-hidden="true"></span><span id="field-status" role="status">Watching the field</span><button id="auto-toggle" type="button" aria-pressed="true">Pause</button></div>
+        <div class="field-progress" aria-hidden="true"><span id="field-progress-bar"></span></div>
+        <figure class="contact-figure"><svg id="contact-map" viewBox="0 0 320 228" role="img" aria-label="Recent collision pairs"></svg></figure>
+        <div class="monitor-legend"><small id="field-log-count"></small></div>
+        <div id="field-log-filters" class="field-log-filters" role="group" aria-label="Filter encounter log" hidden><button type="button" data-log-filter="all" aria-pressed="true">Latest</button><button type="button" data-log-filter="offspring" aria-pressed="false">Generated</button><button type="button" data-log-filter="original" aria-pressed="false">Originals</button></div>
+        <div class="field-log-scroll"><table class="field-log-table"><thead><tr><th scope="col">Recent encounters</th></tr></thead><tbody id="field-log-body"><tr><td class="field-log-empty">No collisions recorded yet.</td></tr></tbody></table></div>
+        <button id="field-log-expand" class="field-log-expand" type="button" aria-expanded="false">View all encounters</button>
+        
+        <div class="field-reset"><p id="field-reset-warning" hidden>Clears encounter records and generated horses in this browser. Original horses stay; the field pauses.</p><button id="reset-collisions" type="button" aria-label="Reset field encounters">Reset field encounters</button></div>
+        <p id="field-log-announcement" class="visually-hidden" aria-live="polite"></p>
+      </aside>
+      <div id="field-encounter-guide" class="field-encounter-guide" hidden><span>Watch two visual languages meet. A new horse will appear here and in the journal.</span><button id="field-view-all" type="button">View whole field</button></div>
+      <aside id="observer-panel" class="observer-panel" hidden aria-labelledby="observer-title">
+        <div class="observer-heading field-window-handle" tabindex="0" role="group" aria-label="Move observation window with arrow keys" title="Drag to move"><div><small>FIELD CAMERA / LIVE</small><h2 id="observer-title">Observation Mode</h2></div><span class="archive-drag-grip" aria-hidden="true"></span><button id="observer-close" type="button" aria-label="Close observation panel">×</button></div>
+        <p class="observer-intro" id="observer-intro" role="status">Choose an original horse to follow.</p>
+        <label class="observer-select-label" for="observer-horse">OBSERVE A HORSE</label><select id="observer-horse"><option value="">Choose a horse</option></select>
+        <div class="observer-actions" id="observer-actions" hidden>
+          <section class="observer-profile" aria-labelledby="observer-profile-name">
+            <div class="observer-toolbar"><small class="observer-label">Original horse</small><button id="observer-next" type="button">Next horse →</button></div>
+            <h3 id="observer-profile-name"></h3>
+            <p id="observer-profile-meta" class="observer-meta"></p>
+            <p id="observer-profile-description" class="observer-description"></p>
+          </section>
+          <section class="observer-history" aria-labelledby="observer-history-title">
+            <div class="observer-history-heading"><h3 id="observer-history-title">Collision history</h3><span id="observer-history-count"></span></div>
+            <p id="observer-history-empty" class="observer-meta" hidden>No collisions recorded for this horse yet.</p>
+            <ol id="observer-history-list" class="observer-history-list" aria-labelledby="observer-history-title" tabindex="0" hidden></ol>
+          </section>
+          <button id="observer-collision" class="observer-exit" type="button">Choose collision partner →</button>
+          <button id="observer-exit" class="observer-exit" type="button">Exit Observation Mode</button>
+        </div>
+      </aside>
+      <div id="observer-marker" class="observer-marker" hidden aria-live="off"><strong id="observer-marker-name"></strong></div>
+      <svg id="scene-tooltip-leader" class="scene-tooltip-leader" aria-hidden="true"><line/></svg>
+      <div id="horse-focus" class="horse-focus" hidden aria-live="polite">
+        <span class="horse-focus-label"><small id="horse-focus-role">SUBJECT / 01</small><strong id="horse-focus-name">FAUVISM</strong></span>
+        <span class="horse-focus-stem" aria-hidden="true"></span>
+        <span class="horse-focus-reticle" aria-hidden="true"><i></i></span>
+      </div>
+      <div id="scene-tooltip" class="scene-tooltip" role="tooltip" aria-hidden="true">
+        <div class="scene-tooltip-top"><span id="scene-tooltip-number"></span><span id="scene-tooltip-history"></span></div>
+        <strong id="scene-tooltip-english"></strong>
+        <span id="scene-tooltip-detail"></span>
+        <div id="scene-tooltip-palette" class="scene-tooltip-palette" aria-hidden="true"></div>
+      </div>
+      <aside id="index-panel" class="index-panel" hidden aria-label="Index of 32 specimens">
+        <div class="panel-heading"><h2><span id="index-title">Specimen Index</span> <small>/ 32</small></h2><button id="index-close" type="button" aria-label="Close index">×</button></div>
+        <div class="specimen-map-viewport"><div id="index-grid" class="index-grid"></div></div>
+      <section id="collision-dock" class="collision-dock" hidden aria-label="Art collision controls">
+        <div class="dock-subject"><small>SUBJECT A</small><strong id="subject-name">—</strong><span id="subject-original">Original movement retained</span></div>
+        <span class="dock-direction" aria-hidden="true">←</span>
+        <div class="dock-source"><label for="source-pick">SOURCE B / MEETS A</label><button id="source-pick" type="button" aria-controls="index-panel">Choose source B <span aria-hidden="true">↗</span></button><select id="gene-select" class="visually-hidden" aria-label="Source movement B"></select></div>
+        <span class="dock-to-result" aria-hidden="true">→</span>
+        <div class="dock-result"><small id="preview-heading">NEW HORSE / EXPECTED SKIN</small><strong id="preview-name">Choose a source movement</strong><span id="preview-rule">Both original horses keep their skins.</span></div>
+        <button id="collide" type="button" disabled>Collide <span aria-hidden="true">↗</span></button>
+      </section>
+      </aside>
+      <aside id="archive" class="archive archive-popover" hidden aria-label="Art movement introduction">
+        <canvas id="archive-fluid" class="archive-fluid" aria-hidden="true"></canvas>
+        <div class="archive-top" title="Drag to move"><span id="archive-number">SAMPLE 01 / 32</span><span class="archive-drag-grip" aria-hidden="true"></span><div class="archive-controls"><button id="archive-expand" type="button" aria-label="Expand archive" aria-expanded="false">↕</button><button id="archive-close" type="button" aria-label="Close archive">×</button></div></div>
+        <div class="archive-tabs" role="tablist" aria-label="Archive views"><button id="tab-movement" type="button" role="tab" aria-selected="true">Movement</button><button id="tab-history" type="button" role="tab" aria-selected="false">Offspring <span id="history-count">0</span></button></div>
+        <div id="archive-content" class="archive-content" role="region" aria-label="Movement story and representative work" tabindex="0"></div>
+      </aside>
+
+      <div id="detail-status" role="status" hidden></div>
+      <div class="loading" id="loading" aria-hidden="true"><i id="progress"></i></div>
+    </main>
+    <script type="module" src="script.js"></script>
+    <script type="module" src="entry-visual.js"></script>
+    <script type="module" src="intro-diagram.js"></script>
+  </body>
+</html>
