@@ -180,9 +180,13 @@ sun.shadow.camera.updateProjectionMatrix();
 scene.add(sun,sun.target);
 const fill=new THREE.DirectionalLight(0xeee5e9,.24);fill.position.set(18,12,-16);scene.add(fill);
 
-const floorMaterial=new THREE.MeshStandardMaterial({color:0xf3aca5,emissive:0xf3aca5,emissiveIntensity:.10,roughness:.97,metalness:0});
+const fieldPalette=getComputedStyle(document.documentElement);
+const fieldPink=new THREE.Color(fieldPalette.getPropertyValue("--field-pink").trim());
+const fieldRose=new THREE.Color(fieldPalette.getPropertyValue("--field-rose").trim());
+const floorMaterial=new THREE.MeshStandardMaterial({color:fieldPink,emissive:fieldPink,emissiveIntensity:.10,roughness:.97,metalness:0});
 const floorHazeOffset={value:0};
 floorMaterial.onBeforeCompile=shader=>{
+  shader.uniforms.fieldRose={value:fieldRose};
   shader.uniforms.fieldHazeOffset=floorHazeOffset;
   shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vFloorPosition;').replace('#include <begin_vertex>','#include <begin_vertex>\nvFloorPosition=(modelMatrix*vec4(position,1.0)).xyz;');
   shader.fragmentShader=shader.fragmentShader
@@ -190,6 +194,7 @@ floorMaterial.onBeforeCompile=shader=>{
       #include <common>
       varying vec3 vFloorPosition;
       uniform float fieldHazeOffset;
+      uniform vec3 fieldRose;
 
       vec3 pigmentSpeckle(vec2 pixel) {
         vec3 h = fract(floor(pixel).xyx * vec3(.1031,.1030,.0973));
@@ -197,13 +202,19 @@ floorMaterial.onBeforeCompile=shader=>{
         return fract((h.xxy + h.yzz) * h.zyx) - .5;
       }
     `)
+    .replace('#include <color_fragment>',`
+      #include <color_fragment>
+      vec2 p = vFloorPosition.xz;
+      float wash = .5 + .27*sin(.053*p.x + .031*p.y + sin(.046*p.y)) + .23*sin(.067*p.y - .027*p.x);
+      diffuseColor.rgb = mix(diffuseColor.rgb,fieldRose,smoothstep(.12,.88,wash));
+    `)
     .replace('#include <fog_fragment>',`
       #include <fog_fragment>
       float viewDepth=vViewPosition.z-fieldHazeOffset;
 
       // Fine print grain at display resolution, stable across frames and zoom levels.
       vec3 speckle = pigmentSpeckle(gl_FragCoord.xy);
-      float grainStrength = mix(.058,.018,smoothstep(85.,185.,viewDepth));
+      float grainStrength = mix(.14,.045,smoothstep(85.,185.,viewDepth));
       gl_FragColor.rgb += grainStrength * vec3(speckle.r);
       #ifdef USE_FOG
         // Fade the finite floor into the backdrop at grazing viewing angles.

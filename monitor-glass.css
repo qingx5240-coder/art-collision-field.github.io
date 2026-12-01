@@ -309,3 +309,9 @@
 }
 #entry-cover #entry-start:hover:not(:disabled) {background:#745063}
 #entry-cover #entry-start:focus-visible {outline:2px solid #fff5df;outline-offset:4px}
+
+:root { --field-pink: #ead3d4; --field-rose: #d8aebd; }
+#entry-cover:is([data-step="start"],[data-step="intro"]) {
+  background: url("assets/rose-grain.png") repeat,
+    radial-gradient(ellipse at 68% 56%,var(--field-rose),transparent 69%),var(--field-pink);
+}
