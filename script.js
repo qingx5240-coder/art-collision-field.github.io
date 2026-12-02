@@ -96,7 +96,7 @@ let logFilter='all';
 const introSeen=savedFieldSetting('art-collision-intro-seen-v1')==='true';
 let introDemoActive=false;
 let introFocusPose=null;
-ui.count.textContent=`${String(collisionTotal()).padStart(2,'0')} ENCOUNTERS IN THIS FIELD`;
+ui.count.textContent=`${String(collisionTotal()).padStart(2,'0')} Encounters in This Field`;
 
 const canvas=document.querySelector('#scene');
 const stage=document.querySelector('#stage');
@@ -1723,7 +1723,7 @@ function renderArchive(){
   ui.historyCount.textContent=String(history.length);
   ui.subject.textContent=`${String(movement.number).padStart(2,'0')} ${movement.englishName}`;
   ui.original.textContent='Original movement retained';
-  ui.count.textContent=`${String(collisionTotal()).padStart(2,'0')} ENCOUNTERS IN THIS FIELD`;
+  ui.count.textContent=`${String(collisionTotal()).padStart(2,'0')} Encounters in This Field`;
   if(archiveTab==='history'){
     if(activeHistory!==null&&history[activeHistory]){
       const entry=history[activeHistory],b=movements[entry.b-1],result=artData.collisions[`${movement.number}-${entry.b}`];
@@ -2038,7 +2038,7 @@ function finishEncounter(a,b,origin,point,tone,trails){
     setTab('history',historyFor(a).length-1);
     previewCollision();
   }
-  ui.count.textContent=`${String(collisionTotal()).padStart(2,'0')} ENCOUNTERS IN THIS FIELD`;
+  ui.count.textContent=`${String(collisionTotal()).padStart(2,'0')} Encounters in This Field`;
   window.collisionState={subject:a+1,source:b+1,result:result.englishName,history:historyFor(a).length,origin,tone};
   nextAutoAt=performance.now()+(origin==='field'?(selected===null?9000:14000):9000)+Math.random()*4000;
   renderFieldNotes();
@@ -2052,7 +2052,7 @@ function recordOffspringContact(first,second,identity,point){
   offspringContacts.push({left:first.id.slice(0,4).toUpperCase(),right:second.id.slice(0,4).toUpperCase(),firstId:first.id,secondId:second.id,trails:[first.monitorTrail?.slice()||[],second.monitorTrail?.slice()||[]],portrait:isPortrait(),a:first.a,b:second.a,subject:identity.subject,source:identity.source,name:identity.name,leftName,rightName,time:Date.now(),point:[point.x,point.z]});
   try{localStorage.setItem('art-offspring-contacts-v1',JSON.stringify(offspringContacts))}catch(error){console.warn('Offspring contact log could not be saved',error)}
   scheduleFlowerUpdate();
-  ui.count.textContent=`${String(collisionTotal()).padStart(2,'0')} ENCOUNTERS IN THIS FIELD`;
+  ui.count.textContent=`${String(collisionTotal()).padStart(2,'0')} Encounters in This Field`;
   renderFieldNotes();
   notes.announcement.textContent=`Two generated horses met. ${identity.name} is the newly defined skin; both horses are exchanging pigment.`;
   if(notes.panel.hidden)notes.badge.textContent='•';
@@ -2162,7 +2162,7 @@ notes.reset.addEventListener('click',()=>{
   rebuildFlowers();
   for(let index=0;index<32;index++)updateOverviewMarker(index);
   window.collisionState=null;
-  ui.count.textContent='00 ENCOUNTERS IN THIS FIELD';notes.badge.textContent='';
+  ui.count.textContent='00 Encounters in This Field';notes.badge.textContent='';
   if(selected!==null){ui.archive.classList.remove('has-new-result');setTab('movement');previewCollision()}
   renderFieldNotes();
   renderObservationHistory();
