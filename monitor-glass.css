@@ -52,7 +52,7 @@
 #field-notes .monitor-legend{border:0;min-height:30px;padding:0;font-size:10px}
 #field-notes:not(.log-expanded) #field-log-expand{position:absolute;left:14px;bottom:9px;min-height:29px;font-size:10px}
 
-#stage #field-notes#field-notes {
+#stage #field-notes {
   padding:5px 8px; background:transparent; backdrop-filter:none;
   -webkit-backdrop-filter:none; box-shadow:none; border:1px solid #534b4966; border-radius:4px;
 }
@@ -325,4 +325,39 @@
 #stage #entry-cover > .entry-button--start span {
   color:inherit;
   -webkit-text-fill-color:currentColor;
+}
+
+/* Sample and Observation share the Sample window's compact display scale. */
+#stage {
+  --specimen-window-width:min(350px,calc(100vw - 32px));
+  --specimen-window-height:min(550px,calc(100dvh - 150px));
+}
+#stage :is(#archive,#observer-panel),
+#stage #observer-panel.is-positioned {
+  width:var(--specimen-window-width);
+  height:var(--specimen-window-height);
+  max-height:var(--specimen-window-height);
+  box-sizing:border-box;
+}
+#stage #observer-panel {
+  transform:scale(.65);
+  transform-origin:top left;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+}
+@media(max-width:650px) {
+  #stage {--specimen-window-height:min(65dvh,calc(100dvh - 224px))}
+  #stage #observer-panel:not(.is-positioned) {transform-origin:bottom left}
+}
+
+/* Let the field show through all four scene windows, including while dragging. */
+#stage :is(#archive,#observer-panel,#field-notes,#index-panel),
+#stage #index-panel:not(.is-positioned) {
+  background:rgba(255,250,247,.19);
+  backdrop-filter:blur(9px);
+  -webkit-backdrop-filter:blur(9px);
+  border:1px solid rgba(80,67,71,.36);
+  border-radius:0;
+  clip-path:none;
+  box-shadow:inset 0 1px rgba(255,255,255,.35);
 }
