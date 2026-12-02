@@ -362,7 +362,7 @@
   box-shadow:inset 0 1px rgba(255,255,255,.35);
 }
 
-#stage .site-header :is(.identity strong,#global-count,#back) {
+#stage .site-header :is(#global-count,#back) {
   font-family:var(--editorial-sans);
   font-weight:500;
   font-style:normal;
@@ -370,3 +370,17 @@
   letter-spacing:normal;
 }
 #stage .site-header #global-count {font-size:13px}
+
+#stage .site-header :is(.identity,.field-status-card,#back) {
+  align-self:baseline;
+}
+#stage .site-header .identity :is(strong,em) {
+  font-family:"Whimsy Pops",serif;
+  font-weight:400;
+  letter-spacing:normal;
+}
+#stage .site-header .identity em {font-style:italic}
+#stage .site-header :is(.identity strong,.identity em,#global-count,#back) {
+  color:var(--letter-accent);
+  -webkit-text-fill-color:currentColor;
+}
