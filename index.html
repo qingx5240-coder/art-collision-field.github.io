@@ -23,7 +23,6 @@
         <button id="entry-skip" class="entry-skip" type="button" hidden disabled>Skip introduction</button>
         <div class="entry-step entry-step--start" data-entry-step="start">
           <div class="entry-cover-title"><h1>Art <em>Collision</em> Field</h1></div>
-          <button id="entry-start" class="entry-button entry-button--start" type="button" aria-label="Enter the Field" disabled><span>Enter the Field <span aria-hidden="true">↗</span></span></button>
           <span id="entry-ready" class="visually-hidden" role="status">Preparing the field…</span>
         </div>
         <div class="entry-step entry-step--intro" data-entry-step="intro" aria-hidden="true" inert>
@@ -48,9 +47,11 @@
             </div>
             <p id="entry-load-note" class="entry-load-note" role="status">Preparing the field so you can enter it…</p>
             </div>
-          <div class="entry-actions"><button id="entry-enter" class="entry-button" type="button" disabled>Enter the Field <span aria-hidden="true">↗</span></button><button id="entry-back-start" class="entry-back" type="button">← Back</button></div>
+          <div class="entry-actions"><button id="entry-back-start" class="entry-back" type="button">← Back</button></div>
           </div>
         </div>
+        <button id="entry-start" class="entry-button entry-button--start" type="button" aria-label="Enter the Field" disabled><span>Enter the Field <span aria-hidden="true">↗</span></span></button>
+        <button id="entry-enter" class="entry-button entry-button--start" type="button" aria-label="Enter the Field" disabled><span>Enter the Field <span aria-hidden="true">↗</span></span></button>
       </section>
       <canvas id="entry-transition" class="entry-transition" aria-hidden="true" hidden></canvas>
       <header class="site-header">

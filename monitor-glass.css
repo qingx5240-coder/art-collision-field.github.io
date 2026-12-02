@@ -296,7 +296,8 @@
   color:#fff5df;
   -webkit-text-fill-color:currentColor;
 }
-#entry-cover #entry-start {
+#entry-cover > .entry-button--start {
+  z-index:5;
   top:auto;
   bottom:max(clamp(20px,4vh,48px),env(safe-area-inset-bottom));
   left:50%;
@@ -307,11 +308,21 @@
   border:1px solid #fff5df;
   border-radius:0;
 }
-#entry-cover #entry-start:hover:not(:disabled) {background:#745063}
-#entry-cover #entry-start:focus-visible {outline:2px solid #fff5df;outline-offset:4px}
+#entry-cover > .entry-button--start:hover:not(:disabled) {background:#745063}
+#entry-cover > .entry-button--start:focus-visible {outline:2px solid #fff5df;outline-offset:4px}
 
 :root { --field-pink: #ead3d4; --field-rose: #d8aebd; }
 #entry-cover:is([data-step="start"],[data-step="intro"]) {
   background: url("assets/rose-grain.png") repeat,
     radial-gradient(ellipse at 68% 56%,var(--field-rose),transparent 69%),var(--field-pink);
+}
+
+#entry-cover[data-step="start"] > #entry-enter,
+#entry-cover[data-step="intro"] > #entry-start {display:none}
+#entry-cover .entry-step--intro {
+  bottom:calc(max(clamp(20px,4vh,48px),env(safe-area-inset-bottom)) + 58px);
+}
+#stage #entry-cover > .entry-button--start span {
+  color:inherit;
+  -webkit-text-fill-color:currentColor;
 }
