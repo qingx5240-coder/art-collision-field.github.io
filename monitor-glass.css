@@ -289,7 +289,9 @@
 
 /* Ivory lettering on the illustrated opening cover. */
 #stage #entry-cover .entry-cover-title h1 {
-  font-size:clamp(36px,5.8vw,98px);
+  font-size:clamp(28px,4.4vw,64px);
+  white-space:normal;
+  line-height:1.12;
   text-shadow:0 1px 2px #65354d85,0 2px 12px #85435e77;
 }
 #stage #entry-cover .entry-cover-title :is(h1,em) {
